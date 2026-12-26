@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="id"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tampilan Form: Pengkinian Database E-BA — PT. Indolima Perkasa</title>
+  <title>Portal E-BA PT. Indolima Perkasa — Pengkinian Database &amp; Unggah Dokumen</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -173,335 +173,732 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <nav class="flex flex-wrap items-center gap-gutter-xs bg-light-surface-container-low/90 p-1 rounded-full border border-light-outline-variant/50" aria-label="Navigasi Portal E-BA">
-          <a href="PortalSubmitEBA.html" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface font-label text-label-md transition-colors">
+          <button type="button" data-portal-nav="welcome" onclick="switchPortalView(&#39;welcome&#39;)" class="portal-nav-btn px-3.5 py-1.5 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-md shadow-sm transition-colors">
             Beranda (Selamat Datang)
-          </a>
-          <span class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-md shadow-sm">
+          </button>
+          <button type="button" data-portal-nav="database" onclick="switchPortalView(&#39;database&#39;)" class="portal-nav-btn px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface font-label text-label-md transition-colors">
             Pengkinian Database
-          </span>
-          <a href="FormUnggahDokumenEBA.html" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface font-label text-label-md transition-colors">
+          </button>
+          <button type="button" data-portal-nav="upload" onclick="switchPortalView(&#39;upload&#39;)" class="portal-nav-btn px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface font-label text-label-md transition-colors">
             Unggah Dokumen E-BA
-          </a>
+          </button>
         </nav>
       </div>
     </header>
 
+    <!-- Main Portal Content -->
     <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-lg py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
-      <!-- Form Header -->
-      <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-wrap items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-3">
-          <a href="PortalSubmitEBA.html" class="w-10 h-10 rounded-full border border-light-outline-variant/60 bg-light-surface hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface transition-colors" aria-label="Kembali ke Beranda">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+
+      <!-- VIEW 1: SELAMAT DATANG -->
+      <section id="view-welcome" class="flex flex-col gap-gutter-lg">
+        <!-- Hero Selamat Datang Banner -->
+        <div class="rounded-2xl overflow-hidden border border-light-surface bg-gradient-to-br from-indolima-magenta via-indolima-purple to-indolima-navy text-light-on-primary p-gutter-xl shadow-xl flex flex-col gap-3">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface/15 text-light-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+            <span>Portal Resmi E-Beauty Advisor 2027</span>
+          </div>
+          <h1 class="font-headline text-headline-lg text-light-on-primary">
+            Selamat Datang di Halaman Resmi PT. Indolima Perkasa
+          </h1>
+          <p class="font-body text-body-md text-light-on-primary/90 max-w-2xl">
+            Silakan pilih salah satu dari dua proses di bawah ini untuk melakukan <strong>Pengkinian Database E-BA</strong> atau <strong>Unggah Dokumen Administrasi E-BA</strong> yang telah ditandatangani &amp; dibubuhi e-meterai Rp10.000.
+          </p>
+        </div>
+
+        <!-- Daily Motivational Quote -->
+        <div class="rounded-2xl border border-light-primary/20 bg-light-surface/85 backdrop-blur-xl px-gutter-lg py-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-light-primary-container text-indolima-purple flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">format_quote</span>
+            </div>
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Quote Motivasi Hari Ini</span>
+                <span id="daily-quote-date" class="font-mono text-mono-sm text-light-on-surface-variant"></span>
+              </div>
+              <p id="daily-quote-text" class="font-body text-body-md text-light-on-surface italic leading-relaxed">
+                &#34;Kepercayaan diri dan ketulusan dalam melayani adalah kunci utama yang membuat setiap interaksi bermakna.&#34;
+              </p>
+              <span id="daily-quote-author" class="font-label text-label-sm text-indolima-purple">— Semangat E-Beauty Advisor Indolima</span>
+            </div>
+          </div>
+          <button type="button" onclick="nextDailyQuote()" class="self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-light-outline-variant/70 bg-light-surface hover:bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm transition-colors" title="Lihat inspirasi lainnya">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">autorenew</span>
+            <span>Quote Lain</span>
+          </button>
+        </div>
+
+        <!-- 2 Main Process Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <!-- Card 1: Pengkinian Database E-BA -->
+          <article class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-light-secondary-container text-indolima-navy flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[26px]" aria-hidden="true">manage_accounts</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Database E-BA</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Pengkinian Database E-BA</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Perbarui data identitas, kontak aktif, penempatan brand/store, rekening bank, BPJS/NPWP, serta unggah file <strong>Ijazah Terakhir</strong> Anda agar tersinkronisasi dengan database HR.
+              </p>
+              <ul class="flex flex-col gap-1.5 text-body-sm text-light-on-surface-variant pt-1">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-light-success text-[16px]" aria-hidden="true">check_circle</span>
+                  <span>Data Pribadi, Kontak &amp; Rekening Bank</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-light-success text-[16px]" aria-hidden="true">check_circle</span>
+                  <span>Upload Ijazah Terakhir (PDF / JPG / PNG)</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="switchPortalView(&#39;database&#39;)" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-indolima-navy text-light-on-secondary font-label text-label-lg shadow-md hover:opacity-95 transition-opacity">
+              <span>Isi Pengkinian Database</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+
+          <!-- Card 2: Unggah Dokumen Administrasi E-BA -->
+          <article class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-light-tertiary-container text-indolima-magenta flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[26px]" aria-hidden="true">upload_file</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Dokumen E-BA</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Unggah Dokumen Administrasi E-BA</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Kirimkan dokumen kontrak yang sudah ditandatangani (PKWT, Pakta Integritas, NDA, HAKI, Social Seller, Addendum Kontrak Kerja) beserta pernyataan keabsahan.
+              </p>
+              <ul class="flex flex-col gap-1.5 text-body-sm text-light-on-surface-variant pt-1">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-light-success text-[16px]" aria-hidden="true">check_circle</span>
+                  <span>6 Slot Upload Dokumen Kontrak Resmi</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-light-success text-[16px]" aria-hidden="true">check_circle</span>
+                  <span>Checklist Pernyataan Sadar &amp; Validitas Data</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="switchPortalView(&#39;upload&#39;)" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-lg shadow-md hover:opacity-95 transition-opacity">
+              <span>Unggah Dokumen Administrasi</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Help Footer Card -->
+        <div class="rounded-xl border border-light-surface bg-light-surface/80 backdrop-blur-md px-gutter-lg py-4 shadow-sm flex flex-wrap items-center justify-between gap-gutter-md text-body-sm text-light-on-surface-variant">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span class="inline-flex items-center gap-2">
+              <span class="material-symbols-outlined text-indolima-purple text-[18px]" aria-hidden="true">support_agent</span>
+              <span>Hubungi Tim HR Indolima: <a href="mailto:pic.loreal@indonesia5.com" class="font-mono text-mono-sm text-indolima-purple hover:underline">pic.loreal@indonesia5.com</a></span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-light-success text-[17px]" aria-hidden="true">chat</span>
+              <span>WhatsApp HR: <a href="https://wa.me/6285155113212" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-success hover:underline">0851 - 5511 - 3212</a></span>
+            </span>
+          </div>
+          <a href="https://www.instagram.com/indonesia5com?fqnt=MWNlMmFtZHUxcjVhdw==" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-indolima-magenta hover:underline">
+            @indonesia5com
           </a>
-          <div>
-            <span class="font-label text-label-sm text-indolima-purple uppercase tracking-wider">Pengkinian Database E-BA</span>
-            <h1 class="font-headline text-headline-md text-light-on-surface">Formulir Pengkinian Database E-BA</h1>
-          </div>
-        </div>
-      </div>
-
-      <form class="flex flex-col gap-gutter-lg" onsubmit="event.preventDefault(); document.getElementById(&#39;db-toast&#39;).hidden = false; setTimeout(() =&gt; { document.getElementById(&#39;db-toast&#39;).hidden = true; }, 3000);">
-        <!-- Group 1: Identitas & Kontak Aktif -->
-        <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-col gap-gutter-md">
-          <div class="flex items-center gap-2.5 border-b border-light-outline-variant/40 pb-3">
-            <span class="material-symbols-outlined text-indolima-purple text-[20px]" aria-hidden="true">badge</span>
-            <h2 class="font-title text-title-md text-light-on-surface">1. Identitas &amp; Kontak Aktif</h2>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-            <div class="sm:col-span-2 flex flex-col gap-1.5">
-              <label for="db-nama" class="font-label text-label-md text-light-on-surface">Nama Lengkap (Sesuai KTP) <span class="text-light-error">*</span></label>
-              <input id="db-nama" type="text" required placeholder="Contoh: Siti Rahma" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-kota-lahir" class="font-label text-label-md text-light-on-surface">Kota Kelahiran <span class="text-light-error">*</span></label>
-              <input id="db-kota-lahir" type="text" required placeholder="Contoh: Jakarta" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-tgl-lahir" class="font-label text-label-md text-light-on-surface">Tanggal Lahir <span class="text-light-error">*</span></label>
-              <input id="db-tgl-lahir" type="date" required value="1999-05-14" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="sm:col-span-2 flex flex-col gap-1.5">
-              <label for="db-alamat-domisili" class="font-label text-label-md text-light-on-surface">Alamat Domisili Saat Ini <span class="text-light-error">*</span></label>
-              <input id="db-alamat-domisili" type="text" required placeholder="Isi sesuai tempat tinggal saat ini" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-gender" class="font-label text-label-md text-light-on-surface">Jenis Kelamin <span class="text-light-error">*</span></label>
-              <select id="db-gender" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                <option value>-- Pilih Jenis Kelamin --</option>
-                <option value="Pria">Pria</option>
-                <option value="Wanita">Wanita</option>
-              </select>
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-agama" class="font-label text-label-md text-light-on-surface">Agama <span class="text-light-error">*</span></label>
-              <select id="db-agama" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                <option value>-- Pilih Agama --</option>
-                <option value="Islam">Islam</option>
-                <option value="Kristen Katolik">Kristen Katolik</option>
-                <option value="Kristen Protestan">Kristen Protestan</option>
-                <option value="Hindu">Hindu</option>
-                <option value="Budha">Budha</option>
-                <option value="Konghucu">Konghucu</option>
-              </select>
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-tampilan" class="font-label text-label-md text-light-on-surface">Tampilan Personal <span class="text-light-error">*</span></label>
-              <select id="db-tampilan" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                <option value>-- Pilih Tampilan Personal --</option>
-                <option value="Hijab">Hijab</option>
-                <option value="Non Hijab">Non Hijab</option>
-              </select>
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-ktp" class="font-label text-label-md text-light-on-surface">Nomor KTP <span class="text-light-error">*</span></label>
-              <input id="db-ktp" type="text" maxlength="16" required placeholder="3174xxxxxxxxxxxx" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="sm:col-span-2 flex flex-col gap-1.5">
-              <label for="db-alamat-ktp" class="font-label text-label-md text-light-on-surface">Alamat Lengkap (Sesuai KTP) <span class="text-light-error">*</span></label>
-              <input id="db-alamat-ktp" type="text" required placeholder="Jl. Sudirman No. 12, RT/RW, Kelurahan, Kecamatan, Kota" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="sm:col-span-2 flex flex-col gap-1.5">
-              <label for="db-ptkp" class="font-label text-label-md text-light-on-surface">Status PTKP <span class="text-light-error">*</span></label>
-              <select id="db-ptkp" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                <option value>-- Pilih Status PTKP --</option>
-                <option value="TK/0 - Tidak kawin, tanpa tanggungan">TK/0 - Tidak kawin, tanpa tanggungan</option>
-                <option value="TK/1 - Tidak kawin, 1 tanggungan">TK/1 - Tidak kawin, 1 tanggungan</option>
-                <option value="TK/2 - Tidak kawin, 2 tanggungan">TK/2 - Tidak kawin, 2 tanggungan</option>
-                <option value="TK/3 - Tidak kawin, 3 tanggungan">TK/3 - Tidak kawin, 3 tanggungan</option>
-                <option value="K/0 - Kawin, tanpa tanggungan">K/0 - Kawin, tanpa tanggungan</option>
-                <option value="K/1 - Kawin, 1 tanggungan">K/1 - Kawin, 1 tanggungan</option>
-                <option value="K/2 - Kawin, 2 tanggungan">K/2 - Kawin, 2 tanggungan</option>
-                <option value="K/3 - Kawin, 3 tanggungan">K/3 - Kawin, 3 tanggungan</option>
-              </select>
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-wa" class="font-label text-label-md text-light-on-surface">No. WhatsApp Aktif <span class="text-light-error">*</span></label>
-              <input id="db-wa" type="tel" required placeholder="0812xxxxxxxx" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-pendidikan" class="font-label text-label-md text-light-on-surface">Pendidikan Terakhir <span class="text-light-error">*</span></label>
-              <input id="db-pendidikan" type="text" required placeholder="Contoh: SMA/SMK, D3, S1" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-join-date" class="font-label text-label-md text-light-on-surface">Join Date L&#39;Oréal <span class="text-light-error">*</span></label>
-              <input id="db-join-date" type="date" required value="2026-01-05" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-email" class="font-label text-label-md text-light-on-surface">Alamat Email <span class="text-light-error">*</span></label>
-              <input id="db-email" type="email" required placeholder="nama@email.com" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-darurat-hp" class="font-label text-label-md text-light-on-surface">Nomor Kontak Darurat <span class="text-light-error">*</span></label>
-              <input id="db-darurat-hp" type="tel" required placeholder="0813xxxxxxxx" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="sm:col-span-2 flex flex-col gap-1.5">
-              <label for="db-darurat-hubungan" class="font-label text-label-md text-light-on-surface">Hubungan Kontak Darurat dengan E-BA <span class="text-light-error">*</span></label>
-              <input id="db-darurat-hubungan" type="text" required placeholder="Contoh: Orang Tua / Pasangan / Saudara Kandung" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-          </div>
         </div>
 
-        <!-- Group 2: Penempatan Kerja & Informasi Data Rekening -->
-        <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-col gap-gutter-md">
-          <div class="flex items-center gap-2.5 border-b border-light-outline-variant/40 pb-3">
-            <span class="material-symbols-outlined text-indolima-magenta text-[20px]" aria-hidden="true">account_balance</span>
-            <h2 class="font-title text-title-md text-light-on-surface">2. Penempatan Kerja &amp; Informasi Data Rekening</h2>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-            <div class="flex flex-col gap-1.5">
-              <label for="db-norek" class="font-label text-label-md text-light-on-surface">Nomor Rekening Aktif <span class="text-light-error">*</span></label>
-              <input id="db-norek" type="text" required placeholder="5220xxxxxx" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        <!-- Portal Whistleblower & Pelaporan Etika -->
+        <div class="rounded-2xl border border-light-outline-variant/60 bg-light-surface/75 backdrop-blur-md px-gutter-lg py-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex items-start sm:items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-light-secondary-container text-indolima-navy flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
             </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-bank" class="font-label text-label-md text-light-on-surface">Nama Bank <span class="text-light-error">*</span></label>
-              <input id="db-bank" type="text" required placeholder="BCA / Mandiri / BRI" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-anrek" class="font-label text-label-md text-light-on-surface">Nama Pemilik Rekening <span class="text-light-error">*</span></label>
-              <input id="db-anrek" type="text" required placeholder="Sesuai buku tabungan" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              <span class="font-body text-body-sm text-light-on-surface-variant">Pastikan sesuai dengan nama yang terdaftar di rekening untuk keperluan pencairan atau transfer.</span>
-            </div>
-
-            <div class="flex flex-col gap-1.5">
-              <label for="db-posisi" class="font-label text-label-md text-light-on-surface">Posisi <span class="text-light-error">*</span></label>
-              <select id="db-posisi" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                <option value>-- Pilih Posisi --</option>
-                <option value="E-Commerce Beauty Advisor">E-Commerce Beauty Advisor</option>
-                <option value="Livestream Supervisor / AOO">Livestream Supervisor / AOO</option>
-                <option value="Livestream Trainer">Livestream Trainer</option>
-                <option value="Livestream Assistant">Livestream Assistant</option>
-              </select>
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-divisi" class="font-label text-label-md text-light-on-surface">Divisi <span class="text-light-error">*</span></label>
-              <select id="db-divisi" required onchange="updateBrandOptions(&#39;db-divisi&#39;, &#39;db-brand&#39;)" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                <option value>-- Pilih Divisi --</option>
-                <option value="CPD">CPD</option>
-                <option value="LBD">LBD</option>
-                <option value="LLD">LLD</option>
-                <option value="PPD">PPD</option>
-              </select>
-            </div>
-            <div class="flex flex-col gap-1.5">
-              <label for="db-brand" class="font-label text-label-md text-light-on-surface">Brand <span class="text-light-error">*</span></label>
-              <select id="db-brand" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                <option value>-- Pilih Divisi Terlebih Dahulu --</option>
-              </select>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface">Portal Whistleblower &amp; Pelaporan Etika</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Saluran resmi pelaporan pelanggaran etika, integritas, dan kepatuhan yang aman &amp; rahasia.</span>
             </div>
           </div>
-        </div>
-
-        <!-- Group 3: Unggah Dokumen -->
-        <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-col gap-gutter-md">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/40 pb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="material-symbols-outlined text-indolima-navy text-[20px]" aria-hidden="true">folder_open</span>
-              <h2 class="font-title text-title-md text-light-on-surface">3. Unggah Dokumen</h2>
-            </div>
-            <span class="font-body text-body-sm text-light-on-surface-variant">Format PDF / JPG / PNG (NPWP bersifat opsional)</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-            <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-purple flex items-center justify-center shadow-sm shrink-0">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">credit_card</span>
-                </div>
-                <div class="flex flex-col min-w-0">
-                  <span class="font-label text-label-md text-light-on-surface truncate">Upload KTP <span class="text-light-error">*</span></span>
-                  <span id="name-file-ktp" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
-                </div>
-              </div>
-              <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
-              <input id="file-ktp" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="sr-only" onchange="document.getElementById(&#39;name-file-ktp&#39;).textContent = this.files[0] ? &#39;Terpilih: &#39; + this.files[0].name : &#39;Belum ada file dipilih&#39;">
-            </label>
-
-            <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-navy flex items-center justify-center shadow-sm shrink-0">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">family_restroom</span>
-                </div>
-                <div class="flex flex-col min-w-0">
-                  <span class="font-label text-label-md text-light-on-surface truncate">Upload Kartu Keluarga <span class="text-light-error">*</span></span>
-                  <span id="name-file-kk" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
-                </div>
-              </div>
-              <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
-              <input id="file-kk" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="sr-only" onchange="document.getElementById(&#39;name-file-kk&#39;).textContent = this.files[0] ? &#39;Terpilih: &#39; + this.files[0].name : &#39;Belum ada file dipilih&#39;">
-            </label>
-
-            <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-magenta flex items-center justify-center shadow-sm shrink-0">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
-                </div>
-                <div class="flex flex-col min-w-0">
-                  <span class="font-label text-label-md text-light-on-surface truncate">Upload NPWP <span class="font-body text-body-sm text-light-on-surface-variant">(Opsional)</span></span>
-                  <span id="name-file-npwp" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
-                </div>
-              </div>
-              <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
-              <input id="file-npwp" type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" onchange="document.getElementById(&#39;name-file-npwp&#39;).textContent = this.files[0] ? &#39;Terpilih: &#39; + this.files[0].name : &#39;Belum ada file dipilih&#39;">
-            </label>
-
-            <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-purple flex items-center justify-center shadow-sm shrink-0">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
-                </div>
-                <div class="flex flex-col min-w-0">
-                  <span class="font-label text-label-md text-light-on-surface truncate">Upload CV Terbaru <span class="text-light-error">*</span></span>
-                  <span id="name-file-cv" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
-                </div>
-              </div>
-              <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
-              <input id="file-cv" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="sr-only" onchange="document.getElementById(&#39;name-file-cv&#39;).textContent = this.files[0] ? &#39;Terpilih: &#39; + this.files[0].name : &#39;Belum ada file dipilih&#39;">
-            </label>
-
-            <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-navy flex items-center justify-center shadow-sm shrink-0">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">portrait</span>
-                </div>
-                <div class="flex flex-col min-w-0">
-                  <span class="font-label text-label-md text-light-on-surface truncate">Upload Foto Terbaru <span class="text-light-error">*</span></span>
-                  <span id="name-file-foto" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
-                </div>
-              </div>
-              <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
-              <input id="file-foto" type="file" accept=".jpg,.jpeg,.png,.pdf" required class="sr-only" onchange="document.getElementById(&#39;name-file-foto&#39;).textContent = this.files[0] ? &#39;Terpilih: &#39; + this.files[0].name : &#39;Belum ada file dipilih&#39;">
-            </label>
-
-            <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-magenta flex items-center justify-center shadow-sm shrink-0">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
-                </div>
-                <div class="flex flex-col min-w-0">
-                  <span class="font-label text-label-md text-light-on-surface truncate">Upload Ijazah Terakhir <span class="text-light-error">*</span></span>
-                  <span id="name-file-ijazah" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
-                </div>
-              </div>
-              <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
-              <input id="file-ijazah" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="sr-only" onchange="document.getElementById(&#39;name-file-ijazah&#39;).textContent = this.files[0] ? &#39;Terpilih: &#39; + this.files[0].name : &#39;Belum ada file dipilih&#39;">
-            </label>
-          </div>
-        </div>
-
-        <!-- Group 4: Pernyataan Keabsahan Data -->
-        <div class="rounded-2xl border border-light-primary/30 bg-light-primary-container/40 backdrop-blur-xl p-gutter-lg shadow-sm flex flex-col gap-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-indolima-purple text-[20px]" aria-hidden="true">gavel</span>
-              <h2 class="font-title text-title-md text-light-on-primary-container">Pernyataan Keabsahan Data <span class="text-light-error">*</span></h2>
-            </div>
-            <span class="font-label text-label-sm text-light-error">Wajib dicentang seluruhnya</span>
-          </div>
-          <label class="flex items-center gap-3 cursor-pointer">
-            <input id="chk-db-1" type="checkbox" required class="w-5 h-5 accent-indolima-magenta rounded shrink-0">
-            <span class="font-body text-body-md text-light-on-surface leading-relaxed">
-              Data yang saya isi dalam formulir ini adalah benar, akurat, dan terbaru sesuai dengan kondisi saya saat ini.
-            </span>
-          </label>
-          <label class="flex items-center gap-3 cursor-pointer">
-            <input id="chk-db-2" type="checkbox" required class="w-5 h-5 accent-indolima-magenta rounded shrink-0">
-            <span class="font-body text-body-md text-light-on-surface leading-relaxed">
-              Saya memberikan izin kepada pihak L&#39;Oréal untuk menggunakan data ini sepanjang diperlukan dalam kaitannya dengan tugas, operasional, serta kebutuhan administratif selama saya menjalankan peran sebagai E-Commerce Beauty Advisor (E-BA) L&#39;Oréal.
-            </span>
-          </label>
-          <label class="flex items-center gap-3 cursor-pointer">
-            <input id="chk-db-3" type="checkbox" required class="w-5 h-5 accent-indolima-magenta rounded shrink-0">
-            <span class="font-body text-body-md text-light-on-surface leading-relaxed">
-              Saya memahami bahwa seluruh data akan dikelola secara aman dan hanya digunakan untuk kepentingan internal perusahaan, tanpa disebarkan ke pihak lain tanpa persetujuan saya.
-            </span>
-          </label>
-        </div>
-
-        <!-- Help Footer + Submit -->
-        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm text-light-on-surface-variant">
-            <span>Email HR: <a href="mailto:pic.loreal@indonesia5.com" class="font-mono text-mono-sm text-indolima-purple hover:underline">pic.loreal@indonesia5.com</a></span>
-            <span>WhatsApp HR: <a href="https://wa.me/6285155113212" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-success hover:underline">0851 - 5511 - 3212</a></span>
-          </div>
-          <div class="flex items-center gap-gutter-sm">
-            <a href="PortalSubmitEBA.html" class="px-5 py-3 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
-              Batal
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <a href="https://semprit.indonesia5.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-indolima-navy/25 bg-light-secondary-container/70 text-light-on-secondary-container font-label text-label-md hover:bg-light-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">campaign</span>
+              <span>Indolima SEMPRIT</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
             </a>
+            <a href="https://www.lorealspeakup.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-indolima-purple/25 bg-light-primary-container/70 text-light-on-primary-container font-label text-label-md hover:bg-light-primary-container transition-colors">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">record_voice_over</span>
+              <span>L&#39;Oréal Speak Up</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PENGKINIAN DATABASE E-BA -->
+      <section id="view-database" hidden class="flex flex-col gap-gutter-lg">
+        <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="switchPortalView(&#39;welcome&#39;)" class="w-10 h-10 rounded-full border border-light-outline-variant/60 bg-light-surface hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface transition-colors" aria-label="Kembali ke Beranda">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <div>
+              <span class="font-label text-label-sm text-indolima-purple uppercase tracking-wider">Pengkinian Database E-BA</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Formulir Pengkinian Database E-BA</h2>
+            </div>
+          </div>
+        </div>
+
+        <form id="form-database" onsubmit="submitPortalForm(event, &#39;database&#39;)" class="flex flex-col gap-gutter-lg">
+          <!-- Group 1: Identitas & Kontak Aktif -->
+          <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-2.5 border-b border-light-outline-variant/40 pb-3">
+              <span class="material-symbols-outlined text-indolima-purple text-[20px]" aria-hidden="true">badge</span>
+              <h3 class="font-title text-title-md text-light-on-surface">1. Identitas &amp; Kontak Aktif</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="sm:col-span-2 flex flex-col gap-1.5">
+                <label for="db-nama" class="font-label text-label-md text-light-on-surface">Nama Lengkap (Sesuai KTP) <span class="text-light-error">*</span></label>
+                <input id="db-nama" type="text" required placeholder="Contoh: Siti Rahma" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-kota-lahir" class="font-label text-label-md text-light-on-surface">Kota Kelahiran <span class="text-light-error">*</span></label>
+                <input id="db-kota-lahir" type="text" required placeholder="Contoh: Jakarta" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-tgl-lahir" class="font-label text-label-md text-light-on-surface">Tanggal Lahir <span class="text-light-error">*</span></label>
+                <input id="db-tgl-lahir" type="date" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="sm:col-span-2 flex flex-col gap-1.5">
+                <label for="db-alamat-domisili" class="font-label text-label-md text-light-on-surface">Alamat Domisili Saat Ini <span class="text-light-error">*</span></label>
+                <input id="db-alamat-domisili" type="text" required placeholder="Isi sesuai tempat tinggal saat ini" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-gender" class="font-label text-label-md text-light-on-surface">Jenis Kelamin <span class="text-light-error">*</span></label>
+                <select id="db-gender" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>-- Pilih Jenis Kelamin --</option>
+                  <option value="Pria">Pria</option>
+                  <option value="Wanita">Wanita</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-agama" class="font-label text-label-md text-light-on-surface">Agama <span class="text-light-error">*</span></label>
+                <select id="db-agama" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>-- Pilih Agama --</option>
+                  <option value="Islam">Islam</option>
+                  <option value="Kristen Katolik">Kristen Katolik</option>
+                  <option value="Kristen Protestan">Kristen Protestan</option>
+                  <option value="Hindu">Hindu</option>
+                  <option value="Budha">Budha</option>
+                  <option value="Konghucu">Konghucu</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-tampilan" class="font-label text-label-md text-light-on-surface">Tampilan Personal <span class="text-light-error">*</span></label>
+                <select id="db-tampilan" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>-- Pilih Tampilan Personal --</option>
+                  <option value="Hijab">Hijab</option>
+                  <option value="Non Hijab">Non Hijab</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-ktp" class="font-label text-label-md text-light-on-surface">Nomor KTP <span class="text-light-error">*</span></label>
+                <input id="db-ktp" type="text" maxlength="16" required placeholder="3174xxxxxxxxxxxx" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="sm:col-span-2 flex flex-col gap-1.5">
+                <label for="db-alamat-ktp" class="font-label text-label-md text-light-on-surface">Alamat Lengkap (Sesuai KTP) <span class="text-light-error">*</span></label>
+                <input id="db-alamat-ktp" type="text" required placeholder="Jl. Sudirman No. 12, RT/RW, Kelurahan, Kecamatan, Kota" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="sm:col-span-2 flex flex-col gap-1.5">
+                <label for="db-ptkp" class="font-label text-label-md text-light-on-surface">Status PTKP <span class="text-light-error">*</span></label>
+                <select id="db-ptkp" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>-- Pilih Status PTKP --</option>
+                  <option value="TK/0 - Tidak kawin, tanpa tanggungan">TK/0 - Tidak kawin, tanpa tanggungan</option>
+                  <option value="TK/1 - Tidak kawin, 1 tanggungan">TK/1 - Tidak kawin, 1 tanggungan</option>
+                  <option value="TK/2 - Tidak kawin, 2 tanggungan">TK/2 - Tidak kawin, 2 tanggungan</option>
+                  <option value="TK/3 - Tidak kawin, 3 tanggungan">TK/3 - Tidak kawin, 3 tanggungan</option>
+                  <option value="K/0 - Kawin, tanpa tanggungan">K/0 - Kawin, tanpa tanggungan</option>
+                  <option value="K/1 - Kawin, 1 tanggungan">K/1 - Kawin, 1 tanggungan</option>
+                  <option value="K/2 - Kawin, 2 tanggungan">K/2 - Kawin, 2 tanggungan</option>
+                  <option value="K/3 - Kawin, 3 tanggungan">K/3 - Kawin, 3 tanggungan</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-wa" class="font-label text-label-md text-light-on-surface">No. WhatsApp Aktif <span class="text-light-error">*</span></label>
+                <input id="db-wa" type="tel" required placeholder="0812xxxxxxxx" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-pendidikan" class="font-label text-label-md text-light-on-surface">Pendidikan Terakhir <span class="text-light-error">*</span></label>
+                <input id="db-pendidikan" type="text" required placeholder="Contoh: SMA/SMK, D3, S1" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-join-date" class="font-label text-label-md text-light-on-surface">Join Date L&#39;Oréal <span class="text-light-error">*</span></label>
+                <input id="db-join-date" type="date" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-email" class="font-label text-label-md text-light-on-surface">Alamat Email <span class="text-light-error">*</span></label>
+                <input id="db-email" type="email" required placeholder="nama@email.com" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-darurat-hp" class="font-label text-label-md text-light-on-surface">Nomor Kontak Darurat <span class="text-light-error">*</span></label>
+                <input id="db-darurat-hp" type="tel" required placeholder="0813xxxxxxxx" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="sm:col-span-2 flex flex-col gap-1.5">
+                <label for="db-darurat-hubungan" class="font-label text-label-md text-light-on-surface">Hubungan Kontak Darurat dengan E-BA <span class="text-light-error">*</span></label>
+                <input id="db-darurat-hubungan" type="text" required placeholder="Contoh: Orang Tua / Pasangan / Saudara Kandung" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 2: Penempatan Kerja & Informasi Data Rekening -->
+          <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-2.5 border-b border-light-outline-variant/40 pb-3">
+              <span class="material-symbols-outlined text-indolima-magenta text-[20px]" aria-hidden="true">account_balance</span>
+              <h3 class="font-title text-title-md text-light-on-surface">2. Penempatan Kerja &amp; Informasi Data Rekening</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="db-norek" class="font-label text-label-md text-light-on-surface">Nomor Rekening Aktif <span class="text-light-error">*</span></label>
+                <input id="db-norek" type="text" required placeholder="5220xxxxxx" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-bank" class="font-label text-label-md text-light-on-surface">Nama Bank <span class="text-light-error">*</span></label>
+                <input id="db-bank" type="text" required placeholder="BCA / Mandiri / BRI" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-anrek" class="font-label text-label-md text-light-on-surface">Nama Pemilik Rekening <span class="text-light-error">*</span></label>
+                <input id="db-anrek" type="text" required placeholder="Sesuai buku tabungan" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Pastikan sesuai dengan nama yang terdaftar di rekening untuk keperluan pencairan atau transfer.</span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="db-posisi" class="font-label text-label-md text-light-on-surface">Posisi <span class="text-light-error">*</span></label>
+                <select id="db-posisi" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>-- Pilih Posisi --</option>
+                  <option value="E-Commerce Beauty Advisor">E-Commerce Beauty Advisor</option>
+                  <option value="Livestream Supervisor / AOO">Livestream Supervisor / AOO</option>
+                  <option value="Livestream Trainer">Livestream Trainer</option>
+                  <option value="Livestream Assistant">Livestream Assistant</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-divisi" class="font-label text-label-md text-light-on-surface">Divisi <span class="text-light-error">*</span></label>
+                <select id="db-divisi" required onchange="updateBrandOptions(&#39;db-divisi&#39;, &#39;db-brand&#39;)" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>-- Pilih Divisi --</option>
+                  <option value="CPD">CPD</option>
+                  <option value="LBD">LBD</option>
+                  <option value="LLD">LLD</option>
+                  <option value="PPD">PPD</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="db-brand" class="font-label text-label-md text-light-on-surface">Brand <span class="text-light-error">*</span></label>
+                <select id="db-brand" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>-- Pilih Divisi Terlebih Dahulu --</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 3: Unggah Dokumen -->
+          <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/40 pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-indolima-navy text-[20px]" aria-hidden="true">folder_open</span>
+                <h3 class="font-title text-title-md text-light-on-surface">3. Unggah Dokumen</h3>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Format PDF / JPG / PNG (NPWP bersifat opsional)</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-purple flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">credit_card</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Upload KTP <span class="text-light-error">*</span></span>
+                    <span id="name-file-ktp" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input id="file-ktp" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="sr-only" onchange="updateFileLabel(this, &#39;name-file-ktp&#39;)">
+              </label>
+
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-navy flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">family_restroom</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Upload Kartu Keluarga <span class="text-light-error">*</span></span>
+                    <span id="name-file-kk" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input id="file-kk" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="sr-only" onchange="updateFileLabel(this, &#39;name-file-kk&#39;)">
+              </label>
+
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-magenta flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Upload NPWP <span class="font-body text-body-sm text-light-on-surface-variant">(Opsional)</span></span>
+                    <span id="name-file-npwp" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input id="file-npwp" type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" onchange="updateFileLabel(this, &#39;name-file-npwp&#39;)">
+              </label>
+
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-purple flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Upload CV Terbaru <span class="text-light-error">*</span></span>
+                    <span id="name-file-cv" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input id="file-cv" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="sr-only" onchange="updateFileLabel(this, &#39;name-file-cv&#39;)">
+              </label>
+
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-navy flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">portrait</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Upload Foto Terbaru <span class="text-light-error">*</span></span>
+                    <span id="name-file-foto" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input id="file-foto" type="file" accept=".jpg,.jpeg,.png,.pdf" required class="sr-only" onchange="updateFileLabel(this, &#39;name-file-foto&#39;)">
+              </label>
+
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-magenta flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Upload Ijazah Terakhir <span class="text-light-error">*</span></span>
+                    <span id="name-file-ijazah" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input id="file-ijazah" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="sr-only" onchange="updateFileLabel(this, &#39;name-file-ijazah&#39;)">
+              </label>
+            </div>
+          </div>
+
+          <!-- Group 4: Pernyataan Keabsahan Data -->
+          <div class="rounded-2xl border border-light-primary/30 bg-light-primary-container/40 backdrop-blur-xl p-gutter-lg shadow-sm flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-indolima-purple text-[20px]" aria-hidden="true">gavel</span>
+                <h3 class="font-title text-title-md text-light-on-primary-container">Pernyataan Keabsahan Data <span class="text-light-error">*</span></h3>
+              </div>
+              <span class="font-label text-label-sm text-light-error">Wajib dicentang seluruhnya</span>
+            </div>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input id="chk-db-1" type="checkbox" required class="w-5 h-5 accent-indolima-magenta rounded shrink-0">
+              <span class="font-body text-body-md text-light-on-surface leading-relaxed">
+                Data yang saya isi dalam formulir ini adalah benar, akurat, dan terbaru sesuai dengan kondisi saya saat ini.
+              </span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input id="chk-db-2" type="checkbox" required class="w-5 h-5 accent-indolima-magenta rounded shrink-0">
+              <span class="font-body text-body-md text-light-on-surface leading-relaxed">
+                Saya memberikan izin kepada pihak L&#39;Oréal untuk menggunakan data ini sepanjang diperlukan dalam kaitannya dengan tugas, operasional, serta kebutuhan administratif selama saya menjalankan peran sebagai E-Commerce Beauty Advisor (E-BA) L&#39;Oréal.
+              </span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input id="chk-db-3" type="checkbox" required class="w-5 h-5 accent-indolima-magenta rounded shrink-0">
+              <span class="font-body text-body-md text-light-on-surface leading-relaxed">
+                Saya memahami bahwa seluruh data akan dikelola secara aman dan hanya digunakan untuk kepentingan internal perusahaan, tanpa disebarkan ke pihak lain tanpa persetujuan saya.
+              </span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-gutter-md">
+            <button type="button" onclick="switchPortalView(&#39;welcome&#39;)" class="px-5 py-3 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
+              Batal
+            </button>
             <button type="submit" class="px-6 py-3 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-lg shadow-md hover:opacity-95 transition-opacity inline-flex items-center gap-2">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
               <span>Simpan &amp; Kirim Pengkinian Database</span>
             </button>
           </div>
+        </form>
+      </section>
+
+      <!-- VIEW 3: UNGGAH DOKUMEN ADMINISTRASI E-BA -->
+      <section id="view-upload" hidden class="flex flex-col gap-gutter-lg">
+        <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="switchPortalView(&#39;welcome&#39;)" class="w-10 h-10 rounded-full border border-light-outline-variant/60 bg-light-surface hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface transition-colors" aria-label="Kembali ke Beranda">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <div>
+              <span class="font-label text-label-sm text-indolima-magenta uppercase tracking-wider">Unggah Dokumen Administrasi E-BA</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Formulir Submit Dokumen Tertandatangani</h2>
+            </div>
+          </div>
+          <span class="px-3 py-1.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">
+            Pastikan e-Meterai Rp10.000 &amp; TTD Tidak Menumpuk
+          </span>
         </div>
-      </form>
+
+        <form id="form-upload-docs" onsubmit="submitPortalForm(event, &#39;upload&#39;)" class="flex flex-col gap-gutter-lg">
+          <!-- Step 1: Identitas E-BA -->
+          <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-2.5 border-b border-light-outline-variant/40 pb-3">
+              <span class="material-symbols-outlined text-indolima-purple text-[20px]" aria-hidden="true">person</span>
+              <h3 class="font-title text-title-md text-light-on-surface">1. Informasi E-Beauty Advisor</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-6 gap-gutter-md">
+              <div class="flex flex-col gap-1.5 sm:col-span-3">
+                <label for="up-nama" class="font-label text-label-md text-light-on-surface">Nama Lengkap (Sesuai KTP) <span class="text-light-error">*</span></label>
+                <input id="up-nama" type="text" required placeholder="Contoh: Siti Rahma" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5 sm:col-span-3">
+                <label for="up-ktp" class="font-label text-label-md text-light-on-surface">Nomor KTP <span class="text-light-error">*</span></label>
+                <input id="up-ktp" type="text" inputmode="numeric" required placeholder="16 digit Nomor KTP sesuai e-KTP" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-mono text-mono-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1.5 sm:col-span-2">
+                <label for="up-posisi" class="font-label text-label-md text-light-on-surface">Posisi <span class="text-light-error">*</span></label>
+                <select id="up-posisi" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>-- Pilih Posisi --</option>
+                  <option value="E-Commerce Beauty Advisor">E-Commerce Beauty Advisor</option>
+                  <option value="Livestream Supervisor / AOO">Livestream Supervisor / AOO</option>
+                  <option value="Livestream Trainer">Livestream Trainer</option>
+                  <option value="Livestream Assistant">Livestream Assistant</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5 sm:col-span-2">
+                <label for="up-divisi" class="font-label text-label-md text-light-on-surface">Divisi <span class="text-light-error">*</span></label>
+                <select id="up-divisi" required onchange="updateBrandOptions(&#39;up-divisi&#39;, &#39;up-brand&#39;)" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>-- Pilih Divisi --</option>
+                  <option value="CPD">CPD</option>
+                  <option value="LBD">LBD</option>
+                  <option value="LLD">LLD</option>
+                  <option value="PPD">PPD</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5 sm:col-span-2">
+                <label for="up-brand" class="font-label text-label-md text-light-on-surface">Brand <span class="text-light-error">*</span></label>
+                <select id="up-brand" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>-- Pilih Divisi Terlebih Dahulu --</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: 6 Document Upload Slots -->
+          <div class="rounded-2xl border border-light-surface bg-light-surface/90 backdrop-blur-xl p-gutter-lg shadow-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/40 pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-indolima-magenta text-[20px]" aria-hidden="true">folder_open</span>
+                <h3 class="font-title text-title-md text-light-on-surface">2. Unggah Dokumen yang Sudah Ditandatangani</h3>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Format PDF / JPG / PNG (maks. 10 MB per file)</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <!-- 1. PKWT -->
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-magenta flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Unggah Dokumen PKWT</span>
+                    <span id="name-doc-pkwt" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" onchange="updateFileLabel(this, &#39;name-doc-pkwt&#39;)">
+              </label>
+
+              <!-- 2. Pakta Integritas -->
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-purple flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Unggah Dokumen Pakta Integritas</span>
+                    <span id="name-doc-pakta" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" onchange="updateFileLabel(this, &#39;name-doc-pakta&#39;)">
+              </label>
+
+              <!-- 3. NDA -->
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-navy flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Unggah Dokumen NDA</span>
+                    <span id="name-doc-nda" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" onchange="updateFileLabel(this, &#39;name-doc-nda&#39;)">
+              </label>
+
+              <!-- 4. HAKI -->
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-magenta flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">copyright</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Unggah Dokumen HAKI</span>
+                    <span id="name-doc-haki" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" onchange="updateFileLabel(this, &#39;name-doc-haki&#39;)">
+              </label>
+
+              <!-- 5. Social Seller -->
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-purple flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Unggah Dokumen Social Seller</span>
+                    <span id="name-doc-social" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" onchange="updateFileLabel(this, &#39;name-doc-social&#39;)">
+              </label>
+
+              <!-- 6. Addendum Kontrak Kerja -->
+              <label class="rounded-xl border border-light-outline-variant/60 bg-light-surface-container-low/70 hover:bg-light-primary-container/20 p-4 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-light-surface text-indolima-navy flex items-center justify-center shadow-sm shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">post_add</span>
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-md text-light-on-surface truncate">Unggah Dokumen Addendum Kontrak Kerja</span>
+                    <span id="name-doc-addendum" class="font-body text-body-sm text-light-on-surface-variant truncate">Belum ada file dipilih</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">Unggah</span>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" onchange="updateFileLabel(this, &#39;name-doc-addendum&#39;)">
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3: Checklist Pernyataan -->
+          <div class="rounded-2xl border border-light-primary/30 bg-light-primary-container/40 backdrop-blur-xl p-gutter-lg shadow-sm flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-indolima-purple text-[20px]" aria-hidden="true">gavel</span>
+                <h3 class="font-title text-title-md text-light-on-primary-container">3. Pernyataan Persetujuan &amp; Keabsahan Data <span class="text-light-error">*</span></h3>
+              </div>
+              <span class="font-label text-label-sm text-light-error">Wajib dicentang</span>
+            </div>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input id="chk-pernyataan" type="checkbox" required class="mt-1 w-5 h-5 accent-indolima-magenta rounded shrink-0">
+              <span class="font-body text-body-md text-light-on-surface leading-relaxed">
+                Dengan ini saya menyatakan bahwa seluruh dokumen yang diunggah telah saya <strong>baca, pahami, dan tandatangani secara sadar tanpa adanya paksaan atau tekanan dari pihak manapun</strong>, serta seluruh data dan dokumen yang saya sampaikan adalah <strong>benar, sah, dan dapat dipertanggungjawabkan</strong>.
+              </span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-gutter-md">
+            <button type="button" onclick="switchPortalView(&#39;welcome&#39;)" class="px-5 py-3 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
+              Batal
+            </button>
+            <button type="submit" class="px-6 py-3 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-lg shadow-md hover:opacity-95 transition-opacity inline-flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span>Submit Dokumen Administrasi E-BA</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- VIEW 4: SUBMISSION SUCCESS CONFIRMATION -->
+      <section id="view-success" hidden class="rounded-2xl border border-light-surface bg-light-surface/95 backdrop-blur-xl p-gutter-xl shadow-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-light-success-container text-light-success flex items-center justify-center">
+          <span class="material-symbols-outlined text-[36px]" aria-hidden="true">check_circle</span>
+        </div>
+        <h2 id="success-title" class="font-headline text-headline-md text-light-on-surface">Data Berhasil Dikirim!</h2>
+        <p id="success-desc" class="font-body text-body-md text-light-on-surface-variant max-w-lg">
+          Terima kasih. Pengiriman Anda telah tercatat di sistem HR PT. Indolima Perkasa untuk proses verifikasi selanjutnya.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-2">
+          <button type="button" onclick="switchPortalView(&#39;welcome&#39;)" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-md shadow-md hover:opacity-95 transition-opacity">
+            Kembali ke Beranda Portal
+          </button>
+        </div>
+      </section>
+
     </main>
   </div>
 
-  <div id="db-toast" hidden role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 rounded-full bg-indolima-navy text-light-on-secondary px-5 py-3 flex items-center gap-2 shadow-xl font-body text-body-md">
-    <span class="material-symbols-outlined text-light-success-container text-[20px]" aria-hidden="true">check_circle</span>
-    <span>Pengkinian Database E-BA berhasil dikirim!</span>
-  </div>
-
   <script>
+    window.switchPortalView = function (view) {
+      const views = ['welcome', 'database', 'upload', 'success'];
+      views.forEach((v) => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.hidden = v !== view;
+      });
+
+      document.querySelectorAll('.portal-nav-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-portal-nav') === view;
+        btn.className = active
+          ? 'portal-nav-btn px-3.5 py-1.5 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-md shadow-sm transition-colors'
+          : 'portal-nav-btn px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:bg-light-surface font-label text-label-md transition-colors';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.updateFileLabel = function (input, targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      if (input.files && input.files.length > 0) {
+        target.textContent = 'Terpilih: ' + input.files[0].name;
+        target.classList.remove('text-light-on-surface-variant');
+        target.classList.add('text-light-success', 'font-medium');
+      } else {
+        target.textContent = 'Belum ada file dipilih';
+        target.classList.remove('text-light-success', 'font-medium');
+        target.classList.add('text-light-on-surface-variant');
+      }
+    };
+
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxeI0Dl_qcVNlFr7gYj-Lm7oJqpog4G19KxgnjHpBNC_efWp00UIqY69WcR7jEZci8/exec';
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const base64 = result.includes(',') ? result.split(',')[1] : result;
+          resolve({ name: file.name, mimeType: file.type, base64 });
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
     const BRAND_BY_DIVISI = {
       CPD: ['All Brand', 'Garnier', 'Maybelline', "L'Oréal Paris", '3CE'],
       LBD: ['All Brand', 'La Roche-Posay', 'CeraVe'],
@@ -527,6 +924,203 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         brandSel.appendChild(opt);
       });
     };
+
+    window.submitPortalForm = async function (event, type) {
+      event.preventDefault();
+      const titleEl = document.getElementById('success-title');
+      const descEl = document.getElementById('success-desc');
+
+      if (APPS_SCRIPT_URL) {
+        try {
+          let payload = { type };
+          if (type === 'upload') {
+            const fileInputs = document.querySelectorAll('#form-upload-docs input[type="file"]');
+            const keys = ['pkwt', 'pakta', 'nda', 'haki', 'social', 'addendum'];
+            const files = {};
+            for (let i = 0; i < keys.length; i++) {
+              const f = fileInputs[i] && fileInputs[i].files ? fileInputs[i].files[0] : null;
+              files[keys[i]] = await readFileAsBase64(f);
+            }
+            payload = {
+              type: 'upload',
+              nama: document.getElementById('up-nama')?.value || '',
+              ktp: document.getElementById('up-ktp')?.value || '',
+              posisi: document.getElementById('up-posisi')?.value || '',
+              divisi: document.getElementById('up-divisi')?.value || '',
+              brand: document.getElementById('up-brand')?.value || '',
+              pernyataan: document.getElementById('chk-pernyataan')?.checked || false,
+              files
+            };
+          } else {
+            const docKeys = ['ktp', 'kk', 'npwp', 'cv', 'foto', 'ijazah'];
+            const files = {};
+            for (let i = 0; i < docKeys.length; i++) {
+              const key = docKeys[i];
+              const input = document.getElementById('file-' + key);
+              files[key] = await readFileAsBase64(input?.files?.[0] || null);
+            }
+            payload = {
+              type: 'database',
+              nama: document.getElementById('db-nama')?.value || '',
+              kotaLahir: document.getElementById('db-kota-lahir')?.value || '',
+              tglLahir: document.getElementById('db-tgl-lahir')?.value || '',
+              alamatDomisili: document.getElementById('db-alamat-domisili')?.value || '',
+              gender: document.getElementById('db-gender')?.value || '',
+              agama: document.getElementById('db-agama')?.value || '',
+              tampilan: document.getElementById('db-tampilan')?.value || '',
+              ktp: document.getElementById('db-ktp')?.value || '',
+              alamatKtp: document.getElementById('db-alamat-ktp')?.value || '',
+              ptkp: document.getElementById('db-ptkp')?.value || '',
+              wa: document.getElementById('db-wa')?.value || '',
+              pendidikan: document.getElementById('db-pendidikan')?.value || '',
+              joinDate: document.getElementById('db-join-date')?.value || '',
+              email: document.getElementById('db-email')?.value || '',
+              daruratHp: document.getElementById('db-darurat-hp')?.value || '',
+              daruratHubungan: document.getElementById('db-darurat-hubungan')?.value || '',
+              norek: document.getElementById('db-norek')?.value || '',
+              bank: document.getElementById('db-bank')?.value || '',
+              anrek: document.getElementById('db-anrek')?.value || '',
+              posisi: document.getElementById('db-posisi')?.value || '',
+              divisi: document.getElementById('db-divisi')?.value || '',
+              brand: document.getElementById('db-brand')?.value || '',
+              pernyataan: [
+                document.getElementById('chk-db-1')?.checked || false,
+                document.getElementById('chk-db-2')?.checked || false,
+                document.getElementById('chk-db-3')?.checked || false
+              ],
+              files
+            };
+          }
+          try {
+            const res = await fetch(APPS_SCRIPT_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+            if (!result || result.success === false) {
+              throw new Error((result && result.message) || 'Gagal menyimpan ke Google Drive & Sheet.');
+            }
+          } catch (corsErr) {
+            if (corsErr instanceof TypeError) {
+              await fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+              });
+            } else {
+              throw corsErr;
+            }
+          }
+        } catch (err) {
+          console.error('Gagal mengirim ke Apps Script:', err);
+          alert('Pengiriman gagal: ' + (err.message || err) + '\nPastikan Web App URL Apps Script sudah terpasang dan di-deploy sebagai Anyone.');
+          return;
+        }
+      } else {
+        alert('APPS_SCRIPT_URL belum diisi di kode portal. Tempelkan Web App URL dari Google Apps Script terlebih dahulu.');
+        return;
+      }
+
+      if (type === 'database') {
+        titleEl.textContent = 'Pengkinian Database E-BA Terkirim!';
+        descEl.textContent = 'Data identitas, penempatan kerja, rekening, serta dokumen pendukung Anda telah berhasil disimpan ke sistem HR PT. Indolima Perkasa.';
+      } else {
+        titleEl.textContent = 'Dokumen Administrasi E-BA Terkirim!';
+        descEl.textContent = 'Seluruh dokumen yang Anda unggah beserta pernyataan keabsahan telah diterima oleh Tim HR PT. Indolima Perkasa untuk proses verifikasi.';
+      }
+      switchPortalView('success');
+    };
+
+    const dailyQuotes = [
+      {
+        text: '"Kepercayaan diri dan ketulusan dalam melayani adalah kunci utama yang membuat setiap interaksi bermakna."',
+        author: '— Semangat E-Beauty Advisor Indolima'
+      },
+      {
+        text: '"Setiap senyuman yang Anda berikan kepada pelanggan adalah cerminan kualitas dan profesionalisme terbaik Anda."',
+        author: '— Budaya Kerja Indolima Perkasa'
+      },
+      {
+        text: '"Konsistensi kecil setiap hari akan membangun kepercayaan besar di masa depan. Teruslah bertumbuh dan menginspirasi."',
+        author: '— Inspirasi Pagi E-BA 2027'
+      },
+      {
+        text: '"Integritas adalah melakukan hal yang benar dengan sepenuh hati, bahkan ketika tidak ada seorang pun yang melihat."',
+        author: '— Nilai Etika & Profesionalisme'
+      },
+      {
+        text: '"Kecantikan sejati lahir dari rasa percaya diri, dan tugas kita adalah membantu setiap orang menemukannya."',
+        author: '— Semangat Beauty Advisor L’Oréal & Indolima'
+      },
+      {
+        text: '"Pelayanan yang luar biasa dimulai dari sikap positif, empati, dan kemauan untuk terus belajar hal baru."',
+        author: '— Excellence in Service'
+      },
+      {
+        text: '"Jadilah alasan seseorang merasa lebih percaya diri dan dihargai hari ini."',
+        author: '— Daily Motivation E-BA'
+      },
+      {
+        text: '"Ketekunan dan keramahan tidak pernah mengkhianati hasil. Berikan yang terbaik di setiap langkah Anda hari ini."',
+        author: '— Tim HR PT. Indolima Perkasa'
+      },
+      {
+        text: '"Kesuksesan tim dibangun dari dedikasi setiap individu yang menjaga standar kualitas dan saling mendukung."',
+        author: '— Indolima Team Spirit'
+      },
+      {
+        text: '"Jangan pernah meremehkan dampak dari sapaan hangat dan rekomendasi yang jujur bagi pelanggan Anda."',
+        author: '— Trust & Integrity'
+      },
+      {
+        text: '"Setiap hari adalah kesempatan baru untuk mencetak pencapaian lebih baik dari kemarin."',
+        author: '— Semangat E-Beauty Advisor Indolima'
+      },
+      {
+        text: '"Disiplin dalam administrasi dan tulus dalam pelayanan adalah kombinasi terbaik seorang profesional."',
+        author: '— Indolima Perkasa'
+      },
+      {
+        text: '"Percaya pada proses, jaga semangat positif, dan biarkan dedikasi Anda bersinar hari ini."',
+        author: '— Inspirasi Harian E-BA'
+      },
+      {
+        text: '"Kualitas kerja yang baik berawal dari niat yang tulus, fokus yang tajam, dan hati yang gembira."',
+        author: '— Semangat E-BA 2027'
+      }
+    ];
+
+    const now = new Date();
+    const daySeed = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+    let currentQuoteIndex = ((daySeed % dailyQuotes.length) + dailyQuotes.length) % dailyQuotes.length;
+
+    function renderDailyQuote() {
+      const dateEl = document.getElementById('daily-quote-date');
+      const textEl = document.getElementById('daily-quote-text');
+      const authorEl = document.getElementById('daily-quote-author');
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('id-ID', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+      if (textEl && authorEl) {
+        const q = dailyQuotes[currentQuoteIndex];
+        textEl.textContent = q.text;
+        authorEl.textContent = q.author;
+      }
+    }
+
+    window.nextDailyQuote = function () {
+      currentQuoteIndex = (currentQuoteIndex + 1) % dailyQuotes.length;
+      renderDailyQuote();
+    };
+
+    renderDailyQuote();
   </script>
 
 
