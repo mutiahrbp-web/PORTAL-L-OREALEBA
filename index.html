@@ -991,15 +991,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               files
             };
           }
-          await fetch(APPS_SCRIPT_URL, {
+          const res = await fetch(APPS_SCRIPT_URL, {
             method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
           });
+          const result = await res.json();
+          if (!result || result.success === false) {
+            throw new Error((result && result.message) || 'Gagal menyimpan ke Google Drive & Sheet.');
+          }
         } catch (err) {
           console.error('Gagal mengirim ke Apps Script:', err);
+          alert('Pengiriman gagal: ' + (err.message || err) + '\nPastikan Web App URL Apps Script sudah terpasang dan di-deploy sebagai Anyone.');
+          return;
         }
+      } else {
+        alert('APPS_SCRIPT_URL belum diisi di kode portal. Tempelkan Web App URL dari Google Apps Script terlebih dahulu.');
+        return;
       }
 
       if (type === 'database') {
