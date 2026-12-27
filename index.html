@@ -358,6 +358,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h3 class="font-title text-title-md text-light-on-surface">1. Identitas &amp; Kontak Aktif</h3>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="sm:col-span-3 flex flex-col gap-1.5">
+                <label for="db-email-verifikasi" class="font-label text-label-md text-light-on-surface">Verifikasi Email yang Digunakan <span class="text-light-error">*</span></label>
+                <input id="db-email-verifikasi" type="email" required placeholder="nama@email.com (digunakan untuk verifikasi pengkinian data)" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Tercatat sebagai kolom pertama setelah timestamp otomatis pada Google Sheet.</span>
+              </div>
               <div class="sm:col-span-2 flex flex-col gap-1.5">
                 <label for="db-nama" class="font-label text-label-md text-light-on-surface">Nama Lengkap (Sesuai KTP) <span class="text-light-error">*</span></label>
                 <input id="db-nama" type="text" required placeholder="Contoh: Siti Rahma" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
@@ -469,34 +474,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1.5">
                 <label for="db-anrek" class="font-label text-label-md text-light-on-surface">Nama Pemilik Rekening <span class="text-light-error">*</span></label>
                 <input id="db-anrek" type="text" required placeholder="Sesuai buku tabungan" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                <span class="font-body text-body-sm text-light-on-surface-variant">Pastikan sesuai dengan nama yang terdaftar di rekening untuk keperluan pencairan atau transfer.</span>
               </div>
 
-              <div class="flex flex-col gap-1.5">
-                <label for="db-posisi" class="font-label text-label-md text-light-on-surface">Posisi <span class="text-light-error">*</span></label>
-                <select id="db-posisi" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                  <option value>-- Pilih Posisi --</option>
-                  <option value="E-Commerce Beauty Advisor">E-Commerce Beauty Advisor</option>
-                  <option value="Livestream Supervisor / AOO">Livestream Supervisor / AOO</option>
-                  <option value="Livestream Trainer">Livestream Trainer</option>
-                  <option value="Livestream Assistant">Livestream Assistant</option>
-                </select>
-              </div>
-              <div class="flex flex-col gap-1.5">
-                <label for="db-divisi" class="font-label text-label-md text-light-on-surface">Divisi <span class="text-light-error">*</span></label>
-                <select id="db-divisi" required onchange="updateBrandOptions(&#39;db-divisi&#39;, &#39;db-brand&#39;)" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                  <option value>-- Pilih Divisi --</option>
-                  <option value="CPD">CPD</option>
-                  <option value="LBD">LBD</option>
-                  <option value="LLD">LLD</option>
-                  <option value="PPD">PPD</option>
-                </select>
-              </div>
-              <div class="flex flex-col gap-1.5">
-                <label for="db-brand" class="font-label text-label-md text-light-on-surface">Brand <span class="text-light-error">*</span></label>
-                <select id="db-brand" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-                  <option value>-- Pilih Divisi Terlebih Dahulu --</option>
-                </select>
+              <div class="sm:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+                <div class="flex flex-col gap-1.5">
+                  <label for="db-posisi" class="font-label text-label-md text-light-on-surface">Posisi <span class="text-light-error">*</span></label>
+                  <select id="db-posisi" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value>-- Pilih Posisi --</option>
+                    <option value="E-Commerce Beauty Advisor">E-Commerce Beauty Advisor</option>
+                    <option value="Livestream Supervisor / AOO">Livestream Supervisor / AOO</option>
+                    <option value="Livestream Trainer">Livestream Trainer</option>
+                    <option value="Livestream Assistant">Livestream Assistant</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="db-divisi" class="font-label text-label-md text-light-on-surface">Divisi <span class="text-light-error">*</span></label>
+                  <select id="db-divisi" required onchange="updateBrandOptions(&#39;db-divisi&#39;, &#39;db-brand&#39;)" class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value>-- Pilih Divisi --</option>
+                    <option value="CPD">CPD</option>
+                    <option value="LBD">LBD</option>
+                    <option value="LLD">LLD</option>
+                    <option value="PPD">PPD</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="db-brand" class="font-label text-label-md text-light-on-surface">Brand <span class="text-light-error">*</span></label>
+                  <select id="db-brand" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value>-- Pilih Divisi Terlebih Dahulu --</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="db-ecommerce" class="font-label text-label-md text-light-on-surface">E-Commerce <span class="text-light-error">*</span></label>
+                  <select id="db-ecommerce" required class="px-3.5 py-2.5 rounded-lg border border-light-outline-variant/70 bg-light-surface-container-low font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value>-- Pilih E-Commerce --</option>
+                    <option value="Shopee">Shopee</option>
+                    <option value="Tiktok">Tiktok</option>
+                    <option value="Kedua-nya">Kedua-nya</option>
+                  </select>
+                </div>
               </div>
             </div>
           </div>
@@ -630,7 +645,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button type="button" onclick="switchPortalView(&#39;welcome&#39;)" class="px-5 py-3 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
               Batal
             </button>
-            <button type="submit" class="px-6 py-3 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-lg shadow-md hover:opacity-95 transition-opacity inline-flex items-center gap-2">
+            <button type="submit" class="px-6 py-3 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-lg shadow-md hover:opacity-95 active:scale-95 transition-all duration-200 inline-flex items-center gap-2">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
               <span>Simpan &amp; Kirim Pengkinian Database</span>
             </button>
@@ -824,7 +839,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button type="button" onclick="switchPortalView(&#39;welcome&#39;)" class="px-5 py-3 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors">
               Batal
             </button>
-            <button type="submit" class="px-6 py-3 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-lg shadow-md hover:opacity-95 transition-opacity inline-flex items-center gap-2">
+            <button type="submit" class="px-6 py-3 rounded-full bg-gradient-to-r from-indolima-magenta to-indolima-purple text-light-on-tertiary font-label text-label-lg shadow-md hover:opacity-95 active:scale-95 transition-all duration-200 inline-flex items-center gap-2">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
               <span>Submit Dokumen Administrasi E-BA</span>
             </button>
@@ -929,108 +944,126 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       event.preventDefault();
       const titleEl = document.getElementById('success-title');
       const descEl = document.getElementById('success-desc');
+      const submitBtn = event.target && event.target.querySelector ? event.target.querySelector('button[type="submit"]') : null;
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
 
-      if (APPS_SCRIPT_URL) {
-        try {
-          let payload = { type };
-          if (type === 'upload') {
-            const fileInputs = document.querySelectorAll('#form-upload-docs input[type="file"]');
-            const keys = ['pkwt', 'pakta', 'nda', 'haki', 'social', 'addendum'];
-            const files = {};
-            for (let i = 0; i < keys.length; i++) {
-              const f = fileInputs[i] && fileInputs[i].files ? fileInputs[i].files[0] : null;
-              files[keys[i]] = await readFileAsBase64(f);
-            }
-            payload = {
-              type: 'upload',
-              nama: document.getElementById('up-nama')?.value || '',
-              ktp: document.getElementById('up-ktp')?.value || '',
-              posisi: document.getElementById('up-posisi')?.value || '',
-              divisi: document.getElementById('up-divisi')?.value || '',
-              brand: document.getElementById('up-brand')?.value || '',
-              pernyataan: document.getElementById('chk-pernyataan')?.checked || false,
-              files
-            };
-          } else {
-            const docKeys = ['ktp', 'kk', 'npwp', 'cv', 'foto', 'ijazah'];
-            const files = {};
-            for (let i = 0; i < docKeys.length; i++) {
-              const key = docKeys[i];
-              const input = document.getElementById('file-' + key);
-              files[key] = await readFileAsBase64(input?.files?.[0] || null);
-            }
-            payload = {
-              type: 'database',
-              nama: document.getElementById('db-nama')?.value || '',
-              kotaLahir: document.getElementById('db-kota-lahir')?.value || '',
-              tglLahir: document.getElementById('db-tgl-lahir')?.value || '',
-              alamatDomisili: document.getElementById('db-alamat-domisili')?.value || '',
-              gender: document.getElementById('db-gender')?.value || '',
-              agama: document.getElementById('db-agama')?.value || '',
-              tampilan: document.getElementById('db-tampilan')?.value || '',
-              ktp: document.getElementById('db-ktp')?.value || '',
-              alamatKtp: document.getElementById('db-alamat-ktp')?.value || '',
-              ptkp: document.getElementById('db-ptkp')?.value || '',
-              wa: document.getElementById('db-wa')?.value || '',
-              pendidikan: document.getElementById('db-pendidikan')?.value || '',
-              joinDate: document.getElementById('db-join-date')?.value || '',
-              email: document.getElementById('db-email')?.value || '',
-              daruratHp: document.getElementById('db-darurat-hp')?.value || '',
-              daruratHubungan: document.getElementById('db-darurat-hubungan')?.value || '',
-              norek: document.getElementById('db-norek')?.value || '',
-              bank: document.getElementById('db-bank')?.value || '',
-              anrek: document.getElementById('db-anrek')?.value || '',
-              posisi: document.getElementById('db-posisi')?.value || '',
-              divisi: document.getElementById('db-divisi')?.value || '',
-              brand: document.getElementById('db-brand')?.value || '',
-              pernyataan: [
-                document.getElementById('chk-db-1')?.checked || false,
-                document.getElementById('chk-db-2')?.checked || false,
-                document.getElementById('chk-db-3')?.checked || false
-              ],
-              files
-            };
-          }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('animate-pulse', 'scale-[0.98]', 'opacity-90', 'cursor-wait');
+        submitBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span><span>' + (type === 'upload' ? 'Mengunggah Dokumen...' : 'Mengirim Data...') + '</span>';
+      }
+
+      try {
+        if (APPS_SCRIPT_URL) {
           try {
-            const res = await fetch(APPS_SCRIPT_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(payload)
-            });
-            const result = await res.json();
-            if (!result || result.success === false) {
-              throw new Error((result && result.message) || 'Gagal menyimpan ke Google Drive & Sheet.');
+            let payload = { type };
+            if (type === 'upload') {
+              const fileInputs = document.querySelectorAll('#form-upload-docs input[type="file"]');
+              const keys = ['pkwt', 'pakta', 'nda', 'haki', 'social', 'addendum'];
+              const files = {};
+              for (let i = 0; i < keys.length; i++) {
+                const f = fileInputs[i] && fileInputs[i].files ? fileInputs[i].files[0] : null;
+                files[keys[i]] = await readFileAsBase64(f);
+              }
+              payload = {
+                type: 'upload',
+                nama: document.getElementById('up-nama')?.value || '',
+                ktp: document.getElementById('up-ktp')?.value || '',
+                posisi: document.getElementById('up-posisi')?.value || '',
+                divisi: document.getElementById('up-divisi')?.value || '',
+                brand: document.getElementById('up-brand')?.value || '',
+                pernyataan: document.getElementById('chk-pernyataan')?.checked || false,
+                files
+              };
+            } else {
+              const docKeys = ['ktp', 'kk', 'npwp', 'cv', 'foto', 'ijazah'];
+              const files = {};
+              for (let i = 0; i < docKeys.length; i++) {
+                const key = docKeys[i];
+                const input = document.getElementById('file-' + key);
+                files[key] = await readFileAsBase64(input?.files?.[0] || null);
+              }
+              payload = {
+                type: 'database',
+                emailVerifikasi: document.getElementById('db-email-verifikasi')?.value || '',
+                nama: document.getElementById('db-nama')?.value || '',
+                kotaLahir: document.getElementById('db-kota-lahir')?.value || '',
+                tglLahir: document.getElementById('db-tgl-lahir')?.value || '',
+                alamatDomisili: document.getElementById('db-alamat-domisili')?.value || '',
+                gender: document.getElementById('db-gender')?.value || '',
+                agama: document.getElementById('db-agama')?.value || '',
+                tampilan: document.getElementById('db-tampilan')?.value || '',
+                ktp: document.getElementById('db-ktp')?.value || '',
+                alamatKtp: document.getElementById('db-alamat-ktp')?.value || '',
+                ptkp: document.getElementById('db-ptkp')?.value || '',
+                wa: document.getElementById('db-wa')?.value || '',
+                pendidikan: document.getElementById('db-pendidikan')?.value || '',
+                joinDate: document.getElementById('db-join-date')?.value || '',
+                email: document.getElementById('db-email')?.value || '',
+                daruratHp: document.getElementById('db-darurat-hp')?.value || '',
+                daruratHubungan: document.getElementById('db-darurat-hubungan')?.value || '',
+                norek: document.getElementById('db-norek')?.value || '',
+                bank: document.getElementById('db-bank')?.value || '',
+                anrek: document.getElementById('db-anrek')?.value || '',
+                posisi: document.getElementById('db-posisi')?.value || '',
+                divisi: document.getElementById('db-divisi')?.value || '',
+                brand: document.getElementById('db-brand')?.value || '',
+                ecommerce: document.getElementById('db-ecommerce')?.value || '',
+                pernyataan: [
+                  document.getElementById('chk-db-1')?.checked || false,
+                  document.getElementById('chk-db-2')?.checked || false,
+                  document.getElementById('chk-db-3')?.checked || false
+                ],
+                files
+              };
             }
-          } catch (corsErr) {
-            if (corsErr instanceof TypeError) {
-              await fetch(APPS_SCRIPT_URL, {
+            try {
+              const res = await fetch(APPS_SCRIPT_URL, {
                 method: 'POST',
-                mode: 'no-cors',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload)
               });
-            } else {
-              throw corsErr;
+              const result = await res.json();
+              if (!result || result.success === false) {
+                throw new Error((result && result.message) || 'Gagal menyimpan ke Google Drive & Sheet.');
+              }
+            } catch (corsErr) {
+              if (corsErr instanceof TypeError) {
+                await fetch(APPS_SCRIPT_URL, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify(payload)
+                });
+              } else {
+                throw corsErr;
+              }
             }
+          } catch (err) {
+            console.error('Gagal mengirim ke Apps Script:', err);
+            alert('Pengiriman gagal: ' + (err.message || err) + '\nPastikan Web App URL Apps Script sudah terpasang dan di-deploy sebagai Anyone.');
+            return;
           }
-        } catch (err) {
-          console.error('Gagal mengirim ke Apps Script:', err);
-          alert('Pengiriman gagal: ' + (err.message || err) + '\nPastikan Web App URL Apps Script sudah terpasang dan di-deploy sebagai Anyone.');
+        } else {
+          alert('APPS_SCRIPT_URL belum diisi di kode portal. Tempelkan Web App URL dari Google Apps Script terlebih dahulu.');
           return;
         }
-      } else {
-        alert('APPS_SCRIPT_URL belum diisi di kode portal. Tempelkan Web App URL dari Google Apps Script terlebih dahulu.');
-        return;
-      }
 
-      if (type === 'database') {
-        titleEl.textContent = 'Pengkinian Database E-BA Terkirim!';
-        descEl.textContent = 'Data identitas, penempatan kerja, rekening, serta dokumen pendukung Anda telah berhasil disimpan ke sistem HR PT. Indolima Perkasa.';
-      } else {
-        titleEl.textContent = 'Dokumen Administrasi E-BA Terkirim!';
-        descEl.textContent = 'Seluruh dokumen yang Anda unggah beserta pernyataan keabsahan telah diterima oleh Tim HR PT. Indolima Perkasa untuk proses verifikasi.';
+        if (type === 'database') {
+          titleEl.textContent = 'Pengkinian Database E-BA Terkirim!';
+          descEl.textContent = 'Data identitas, penempatan kerja, rekening, serta dokumen pendukung Anda telah berhasil disimpan ke sistem HR PT. Indolima Perkasa.';
+        } else {
+          titleEl.textContent = 'Dokumen Administrasi E-BA Terkirim!';
+          descEl.textContent = 'Seluruh dokumen yang Anda unggah beserta pernyataan keabsahan telah diterima oleh Tim HR PT. Indolima Perkasa untuk proses verifikasi.';
+        }
+        switchPortalView('success');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('animate-pulse', 'scale-[0.98]', 'opacity-90', 'cursor-wait');
+          submitBtn.innerHTML = originalBtnHtml;
+        }
       }
-      switchPortalView('success');
     };
 
     const dailyQuotes = [
